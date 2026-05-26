@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMOTO MAP STUDIO | フォートナイトマップ制作</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --cyan: #06b6d4;
+    --gold: #f59e0b;
+    --dark: #07071a;
+    --dark2: #0f0f2e;
+    --dark3: #1a1a3e;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(7,7,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,58,237,0.3);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    font-size: 1.4rem; font-weight: 900; letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  nav a:hover { color: var(--cyan); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(6,182,212,0.1) 0%, transparent 60%),
+      var(--dark);
+    padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237c3aed' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.5);
+    color: var(--purple-light);
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.2rem; color: var(--text-muted);
+    max-width: 600px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: white; padding: 1rem 2.5rem;
+    border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 30px rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+  .btn-secondary {
+    display: inline-block;
+    border: 2px solid var(--purple-light);
+    color: var(--purple-light); padding: 0.9rem 2.5rem;
+    border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 1rem;
+    margin-left: 1rem;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(124,58,237,0.2); }
+
+  /* STATS */
+  .stats {
+    display: flex; justify-content: center; gap: 3rem;
+    flex-wrap: wrap;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(124,58,237,0.2);
+    border-bottom: 1px solid rgba(124,58,237,0.2);
+    background: var(--dark2);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 2.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* SECTION */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem;
+    color: var(--cyan); margin-bottom: 0.8rem;
+  }
+  h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; }
+  h2 span { background: linear-gradient(135deg, var(--purple-light), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .section-sub { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: var(--dark2);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 16px; padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+  }
+  .service-card:hover { transform: translateY(-5px); border-color: rgba(124,58,237,0.6); box-shadow: 0 20px 40px rgba(124,58,237,0.15); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .service-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem; }
+  .service-price { color: var(--gold); font-weight: 700; font-size: 1rem; }
+  .service-features { list-style: none; margin-top: 1rem; }
+  .service-features li { color: var(--text-muted); font-size: 0.88rem; padding: 0.25rem 0; }
+  .service-features li::before { content: '✓ '; color: var(--cyan); }
+
+  /* PORTFOLIO */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .portfolio-card {
+    background: var(--dark3);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .portfolio-card:hover { transform: scale(1.02); }
+  .portfolio-img {
+    height: 160px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.4), rgba(6,182,212,0.3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .portfolio-info { padding: 1.2rem; }
+  .portfolio-info h4 { font-weight: 700; margin-bottom: 0.4rem; }
+  .portfolio-info p { color: var(--text-muted); font-size: 0.88rem; }
+  .portfolio-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.2); color: var(--purple-light);
+    padding: 0.2rem 0.7rem; border-radius: 20px;
+    font-size: 0.78rem; margin-top: 0.6rem;
+  }
+
+  /* PROCESS */
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .process-step { text-align: center; padding: 1.5rem; }
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 900;
+    margin: 0 auto 1rem;
+  }
+  .process-step h4 { font-weight: 700; margin-bottom: 0.5rem; }
+  .process-step p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* PRICING PREVIEW */
+  .pricing-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .pricing-card {
+    background: var(--dark2);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 16px; padding: 2rem;
+    text-align: center;
+  }
+  .pricing-card.featured {
+    border-color: var(--purple);
+    background: linear-gradient(180deg, rgba(124,58,237,0.1), var(--dark2));
+    box-shadow: 0 0 40px rgba(124,58,237,0.2);
+  }
+  .pricing-card .badge {
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: white; padding: 0.3rem 1rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 1rem;
+  }
+  .pricing-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .price { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 0.8rem 0; }
+  .price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+  .pricing-features { list-style: none; text-align: left; margin: 1.5rem 0; }
+  .pricing-features li { padding: 0.4rem 0; color: var(--text-muted); font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .pricing-features li::before { content: '▸ '; color: var(--cyan); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--dark2);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px; padding: 3rem;
+    text-align: center;
+    max-width: 700px; margin: 0 auto;
+  }
+  .contact-section h2 { margin-bottom: 1rem; }
+  .contact-section p { color: var(--text-muted); margin-bottom: 2rem; }
+  .contact-info { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0; }
+  .contact-item { color: var(--text-muted); font-size: 0.95rem; }
+  .contact-item strong { color: var(--cyan); display: block; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(124,58,237,0.2);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    background: var(--dark2);
+  }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+    .btn-secondary { margin-left: 0; margin-top: 1rem; display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">EMOTO MAP STUDIO</div>
+  <ul>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#portfolio">実績</a></li>
+    <li><a href="#process">制作フロー</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">🎮 UEFN / Fortnite Creative</div>
+    <h1>あなたの世界を<br><span>マップに変える</span></h1>
+    <p>フォートナイトのカスタムマップ制作専門スタジオ。<br>プロモーション・ゲーム大会・エンタメまで、あらゆるご要望に対応します。</p>
+    <a href="#contact" class="btn-primary">無料相談はこちら</a>
+    <a href="pricing.html" class="btn-secondary">料金を見る</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">UEFN</div>
+    <div class="stat-label">公式制作ツール使用</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3業種</div>
+    <div class="stat-label">企業・配信・大会に対応</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">14日〜</div>
+    <div class="stat-label">最短納期</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">無料</div>
+    <div class="stat-label">初回ヒアリング</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">SERVICES</div>
+  <h2>提供<span>サービス</span></h2>
+  <p class="section-sub">ニーズに合わせた3つのサービスをご用意しています。小規模な個人依頼から大企業のブランデッドマップまで対応可能です。</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h3>カスタムゲームマップ</h3>
+      <p>バトルロイヤル・脱出・パズルなど、オリジナルゲームモードのマップを制作します。</p>
+      <div class="service-price">¥50,000〜</div>
+      <ul class="service-features">
+        <li>要件ヒアリング・設計</li>
+        <li>UEFNでの制作・実装</li>
+        <li>テスト・デバッグ</li>
+        <li>Island Code発行</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>企業ブランデッドマップ</h3>
+      <p>企業のロゴ・商品・施設をフォートナイト内に再現。プロモーションや認知向上に最適です。</p>
+      <div class="service-price">¥300,000〜</div>
+      <ul class="service-features">
+        <li>ブランドガイドライン対応</li>
+        <li>商品・施設の3D再現</li>
+        <li>PR戦略との連携提案</li>
+        <li>メディア向け資料作成</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏆</div>
+      <h3>eスポーツ大会用マップ</h3>
+      <p>大会・イベント専用のカスタムマップ。公平性・観戦映えを考慮した設計を提供します。</p>
+      <div class="service-price">¥100,000〜</div>
+      <ul class="service-features">
+        <li>大会ルール実装（Verse）</li>
+        <li>スペクテイター対応</li>
+        <li>当日サポート対応</li>
+        <li>アーカイブ用調整</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: var(--dark2); max-width: 100%; padding: 5rem 2rem;">
+<div style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">PORTFOLIO</div>
+  <h2>制作<span>実績</span></h2>
+  <p class="section-sub">これまでに制作したマップの一部をご紹介します。</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="portfolio-img">🏙️</div>
+      <div class="portfolio-info">
+        <h4>サイバーシティ・バトルロイヤル</h4>
+        <p>近未来都市をテーマにした独自バトルロイヤルマップ。動的ストームシステム実装。</p>
+        <span class="portfolio-tag">バトルロイヤル</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-img">🌋</div>
+      <div class="portfolio-info">
+        <h4>火山島サバイバル</h4>
+        <p>溶岩が流れる島でのサバイバルゲーム。時間経過による地形変化ギミック実装。</p>
+        <span class="portfolio-tag">サバイバル</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-img">🏢</div>
+      <div class="portfolio-info">
+        <h4>企業PR仮想ショールーム</h4>
+        <p>実在する商業施設をUEFNで再現。来場者がアバターで体験できる仮想空間。</p>
+        <span class="portfolio-tag">ブランデッド</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-img">🧩</div>
+      <div class="portfolio-info">
+        <h4>脱出パズルシリーズ</h4>
+        <p>謎解き要素満載の脱出ゲーム。複数エンディング・難易度切り替え機能搭載。</p>
+        <span class="portfolio-tag">パズル</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">PROCESS</div>
+  <h2>制作<span>フロー</span></h2>
+  <p class="section-sub">お問い合わせから納品まで、スムーズに進めるための5ステップです。</p>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>ヒアリング</h4>
+      <p>ご要望・目的・ターゲットをオンラインでヒアリング。無料で対応します。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>提案・見積</h4>
+      <p>マップ設計案と詳細見積書を3〜5営業日以内にご提出します。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>制作</h4>
+      <p>UEFNで制作開始。途中経過を定期的に共有しながら進めます。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>確認・修正</h4>
+      <p>テストプレイいただき、フィードバックをもとに修正します（2回まで無料）。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">5</div>
+      <h4>納品</h4>
+      <p>Island Code発行または公開設定。ご希望に応じてアフターサポートも対応。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section id="pricing" style="background: var(--dark2); max-width: 100%; padding: 5rem 2rem;">
+<div style="max-width: 1100px; margin: 0 auto;">
+  <div class="section-label">PRICING</div>
+  <h2>料金<span>プラン</span></h2>
+  <p class="section-sub">すべての料金は税込不要（免税事業者）。ご予算に応じてカスタム見積もりも承ります。</p>
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <h3>スタンダード</h3>
+      <div class="price">¥50,000<span>〜</span></div>
+      <ul class="pricing-features">
+        <li>シンプルなゲームモード</li>
+        <li>基本的なギミック実装</li>
+        <li>修正2回まで無料</li>
+        <li>納期：約21日</li>
+      </ul>
+      <a href="pricing.html" class="btn-secondary" style="display:block;text-align:center;font-size:0.9rem;padding:0.7rem;">詳細を見る</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="badge">人気No.1</div>
+      <h3>プレミアム</h3>
+      <div class="price">¥150,000<span>〜</span></div>
+      <ul class="pricing-features">
+        <li>複雑なメカニクス実装</li>
+        <li>Verseスクリプト対応</li>
+        <li>修正3回まで無料</li>
+        <li>納期：約30日</li>
+        <li>公開後サポート1ヶ月</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;font-size:0.9rem;">相談する</a>
+    </div>
+    <div class="pricing-card">
+      <h3>エンタープライズ</h3>
+      <div class="price">¥500,000<span>〜</span></div>
+      <ul class="pricing-features">
+        <li>企業ブランデッドマップ</li>
+        <li>大規模マップ全体設計</li>
+        <li>修正回数無制限</li>
+        <li>専任ディレクター対応</li>
+        <li>PR戦略サポート込み</li>
+      </ul>
+      <a href="pricing.html" class="btn-secondary" style="display:block;text-align:center;font-size:0.9rem;padding:0.7rem;">詳細を見る</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section">
+    <h2>お問い合わせ</h2>
+    <p>まずは無料ヒアリングからお気軽にどうぞ。<br>2営業日以内にご返信します。</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <strong>メール</strong>
+        t.sitha@gmail.com
+      </div>
+      <div class="contact-item">
+        <strong>対応時間</strong>
+        平日 10:00〜18:00
+      </div>
+      <div class="contact-item">
+        <strong>拠点</strong>
+        佐賀県佐賀市（リモート対応可）
+      </div>
+    </div>
+    <a href="mailto:t.sitha@gmail.com" class="btn-primary">メールで相談する</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 EMOTO MAP STUDIO（江本剛士）/ フォートナイトマップ制作</p>
+  <p style="margin-top:0.5rem; color: #475569;">Fortnite・UEFN はEpic Games, Inc.の商標です。当スタジオはEpic Gamesとは独立した事業者です。</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業務委託契約書 | EMOTO MAP STUDIO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+
+  @media screen {
+    .screen-bar {
+      background: #07071a; color: #e2e8f0; padding: 0.8rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .screen-bar a { color: #a78bfa; text-decoration: none; font-size: 0.9rem; }
+    .print-btn { background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
+    .doc-wrapper { max-width: 840px; margin: 2rem auto; padding: 0 1rem; }
+  }
+
+  .document { background: white; padding: 50px 60px; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+  .doc-title { text-align: center; font-size: 20px; font-weight: 900; letter-spacing: 6px; margin-bottom: 30px; padding-bottom: 12px; border-bottom: 3px double #1a1a1a; }
+
+  .preamble { font-size: 13px; line-height: 2; margin-bottom: 24px; }
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; border: 1px solid #ccc; }
+  .party-box { padding: 16px; }
+  .party-box:first-child { border-right: 1px solid #ccc; }
+  .party-label { font-size: 11px; color: #666; margin-bottom: 6px; font-weight: 700; }
+  .party-field { border-bottom: 1px solid #aaa; margin-bottom: 8px; min-height: 22px; font-size: 13px; }
+  input.field { width: 100%; border: none; border-bottom: 1px solid #aaa; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; outline: none; background: #fffbeb; padding: 2px 4px; }
+  input.field:focus { border-bottom-color: #7c3aed; }
+
+  h2.article { font-size: 14px; font-weight: 900; margin: 20px 0 8px; background: #1a1a1a; color: white; padding: 5px 12px; }
+  p.clause { font-size: 13px; line-height: 1.9; margin-bottom: 8px; text-indent: 0; }
+  ol.clauses { padding-left: 1.5rem; margin-bottom: 8px; }
+  ol.clauses li { font-size: 13px; line-height: 1.9; margin-bottom: 4px; }
+  ul.items { padding-left: 1.5rem; margin: 4px 0; }
+  ul.items li { font-size: 13px; line-height: 1.8; }
+
+  .signatures { margin-top: 40px; border-top: 2px solid #1a1a1a; padding-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .sig-box { }
+  .sig-label { font-size: 12px; color: #555; margin-bottom: 10px; font-weight: 700; }
+  .sig-field { margin-bottom: 10px; }
+  .sig-field .label { font-size: 11px; color: #888; }
+  .sig-field .line { border-bottom: 1px solid #aaa; min-height: 22px; margin-top: 2px; }
+  .seal-area { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 8px; }
+  .seal { width: 50px; height: 50px; border: 1px solid #aaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #aaa; }
+  .date-area { font-size: 13px; margin-top: 6px; }
+
+  .note-box { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 4px; padding: 10px 14px; margin: 16px 0; font-size: 12px; color: #92400e; }
+
+  @media print {
+    body { background: white; }
+    .screen-bar { display: none; }
+    .doc-wrapper { max-width: 100%; margin: 0; padding: 0; }
+    .document { box-shadow: none; padding: 20mm 25mm; }
+    input.field { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-bar">
+  <a href="index.html">← EMOTO MAP STUDIO</a>
+  <button class="print-btn" onclick="window.print()">🖨️ 印刷 / PDF出力</button>
+</div>
+
+<div class="doc-wrapper">
+<div class="document">
+
+  <div class="doc-title">業　務　委　託　契　約　書</div>
+
+  <div class="note-box">
+    📝 <strong>使い方：</strong>黄色の入力欄に必要事項を記入し、「印刷/PDF出力」ボタンで保存してください。双方が署名した後、各1部ずつ保管してください。
+  </div>
+
+  <p class="preamble">
+    委託者（以下「甲」という）と受託者（以下「乙」という）は、フォートナイトクリエイティブマップ制作業務について、以下の通り業務委託契約（以下「本契約」という）を締結する。
+  </p>
+
+  <!-- 当事者情報 -->
+  <div class="parties">
+    <div class="party-box">
+      <div class="party-label">【甲】委託者</div>
+      <div class="sig-field">
+        <div class="label">会社名・氏名</div>
+        <input class="field" type="text" placeholder="株式会社〇〇〇〇　代表取締役 〇〇 〇〇">
+      </div>
+      <div class="sig-field">
+        <div class="label">住所</div>
+        <input class="field" type="text" placeholder="〒000-0000 ○○県○○市……">
+      </div>
+      <div class="sig-field">
+        <div class="label">担当者・連絡先</div>
+        <input class="field" type="text" placeholder="担当：〇〇 部 〇〇">
+      </div>
+    </div>
+    <div class="party-box">
+      <div class="party-label">【乙】受託者</div>
+      <div class="sig-field">
+        <div class="label">氏名</div>
+        <div style="font-size:14px;font-weight:700;padding:2px 4px;border-bottom:1px solid #aaa;">江本 剛士</div>
+      </div>
+      <div class="sig-field">
+        <div class="label">屋号</div>
+        <div style="font-size:13px;padding:2px 4px;border-bottom:1px solid #aaa;">EMOTO MAP STUDIO</div>
+      </div>
+      <div class="sig-field">
+        <div class="label">住所・連絡先</div>
+        <div style="font-size:12px;padding:2px 4px;border-bottom:1px solid #aaa;">佐賀県佐賀市 ／ t.sitha@gmail.com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第1条 業務内容 -->
+  <h2 class="article">第1条（業務内容）</h2>
+  <p class="clause">甲は乙に対し、以下の業務（以下「本業務」という）を委託し、乙はこれを受託する。</p>
+  <ol class="clauses">
+    <li>業務名称：<input class="field" type="text" placeholder="例：フォートナイトクリエイティブ カスタムマップ制作" style="width:60%;display:inline;"></li>
+    <li>業務内容：<input class="field" type="text" placeholder="例：UEFN（Unreal Editor for Fortnite）を使用したカスタムマップの設計・制作・テスト・納品"></li>
+    <li>成果物：<input class="field" type="text" placeholder="例：フォートナイトIsland Code、設計書、テスト報告書"></li>
+  </ol>
+
+  <!-- 第2条 契約期間・納期 -->
+  <h2 class="article">第2条（契約期間・納期）</h2>
+  <ol class="clauses">
+    <li>契約期間：<input class="field" type="text" placeholder="例：2026年　月　日 〜 2026年　月　日" style="width:70%;display:inline;"></li>
+    <li>納期：<input class="field" type="text" placeholder="例：2026年　月　日（着手日から約30日）" style="width:70%;display:inline;"></li>
+    <li>乙は、業務の進捗状況を定期的に甲へ報告するものとし、納期が困難と判断した場合には速やかに甲へ通知する。</li>
+  </ol>
+
+  <!-- 第3条 委託料 -->
+  <h2 class="article">第3条（委託料・支払い）</h2>
+  <ol class="clauses">
+    <li>委託料：金 <input class="field" type="text" placeholder="000,000" style="width:120px;display:inline;"> 円（消費税なし・乙は免税事業者）</li>
+    <li>支払い方法：銀行振込（振込手数料は甲の負担とする）</li>
+    <li>支払いスケジュール：
+      <ul class="items">
+        <li>着手金（50%）：契約締結後10日以内に支払う</li>
+        <li>残金（50%）：成果物納品後10日以内に支払う</li>
+      </ul>
+    </li>
+    <li>振込先：<input class="field" type="text" placeholder="ゆうちょ銀行　記号番号：〇〇〇〇〇 〇〇〇〇〇〇〇〇" style="width:80%;display:inline;"></li>
+  </ol>
+
+  <!-- 第4条 修正・変更 -->
+  <h2 class="article">第4条（修正・変更）</h2>
+  <ol class="clauses">
+    <li>甲は納品物に対し、無料修正を <input class="field" type="text" value="2" style="width:30px;display:inline;"> 回まで依頼できるものとする。</li>
+    <li>無料修正回数を超える修正は、別途協議の上、追加費用（1回あたり金10,000円〜）を請求する。</li>
+    <li>業務範囲の大幅な変更（スコープチェンジ）は、甲乙協議の上、変更覚書を別途締結し追加費用が発生する場合がある。</li>
+  </ol>
+
+  <!-- 第5条 知的財産権 -->
+  <h2 class="article">第5条（知的財産権）</h2>
+  <ol class="clauses">
+    <li>本業務で制作したマップに関する著作権その他の知的財産権は、原則として乙に帰属する。</li>
+    <li>甲は、委託料の完済をもって、本成果物を自社の事業目的に使用するための非独占的な利用権（Island Codeの使用・公開等）を取得する。</li>
+    <li>甲が著作権の完全な譲渡を希望する場合は、別途書面にて協議・合意の上、追加費用を支払うものとする。</li>
+    <li>乙は、本業務で制作したマップを自己のポートフォリオ・実績として公開できるものとする。ただし、甲が希望する場合は、甲乙協議の上で掲載内容を制限することができる。</li>
+  </ol>
+
+  <!-- 第6条 秘密保持 -->
+  <h2 class="article">第6条（秘密保持）</h2>
+  <ol class="clauses">
+    <li>甲乙は、本契約の履行に際して知り得た相手方の業務上・技術上の情報（以下「秘密情報」という）を第三者に開示・漏洩してはならない。</li>
+    <li>次の各号のいずれかに該当する情報は秘密情報から除外する。
+      <ul class="items">
+        <li>開示時に既に公知であった情報</li>
+        <li>開示後に自己の責によらず公知となった情報</li>
+        <li>正当な権限を有する第三者から秘密保持義務なしに取得した情報</li>
+      </ul>
+    </li>
+    <li>本条の義務は、契約終了後3年間存続する。</li>
+  </ol>
+
+  <!-- 第7条 キャンセル・解約 -->
+  <h2 class="article">第7条（キャンセル・解約）</h2>
+  <ol class="clauses">
+    <li>甲は、乙に書面（メール可）で通知することにより本契約を解除することができる。</li>
+    <li>解除時のキャンセル料は以下の通りとする。
+      <ul class="items">
+        <li>着手前：全額返金</li>
+        <li>着手後〜50%完了時点：委託料の50%</li>
+        <li>50%以上完了時点：委託料の全額</li>
+      </ul>
+    </li>
+    <li>乙が正当な理由なく業務を履行できない場合、甲は契約を解除でき、乙は受領済みの着手金を返還する。</li>
+  </ol>
+
+  <!-- 第8条 保証・免責 -->
+  <h2 class="article">第8条（保証・免責）</h2>
+  <ol class="clauses">
+    <li>乙は、成果物がフォートナイトの利用規約・UEFNの利用規約に適合するよう制作するが、Epic Gamesのポリシー変更等によるゲームアップデートに起因する不具合について責任を負わない。</li>
+    <li>乙は、成果物の特定目的への適合性、完全性について保証しない。</li>
+    <li>乙が甲に対して負う損害賠償額は、本契約に基づき甲が支払った委託料の総額を上限とする。</li>
+  </ol>
+
+  <!-- 第9条 禁止事項 -->
+  <h2 class="article">第9条（禁止事項）</h2>
+  <p class="clause">甲は、成果物を以下の目的に使用してはならない。</p>
+  <ul class="items" style="margin-bottom:8px;">
+    <li>法令・フォートナイト利用規約に違反する用途</li>
+    <li>第三者の権利を侵害する用途</li>
+    <li>詐欺・フィッシング等の不正行為</li>
+    <li>その他社会的に不相当な目的</li>
+  </ul>
+
+  <!-- 第10条 専属的合意管轄 -->
+  <h2 class="article">第10条（準拠法・管轄裁判所）</h2>
+  <p class="clause">本契約に関する一切の紛争については、日本法を準拠法とし、佐賀地方裁判所を第一審の専属的合意管轄裁判所とする。</p>
+
+  <!-- 第11条 協議 -->
+  <h2 class="article">第11条（協議）</h2>
+  <p class="clause">本契約に定めのない事項又は本契約の解釈に疑義が生じた場合は、甲乙協議の上誠実に解決するものとする。</p>
+
+  <!-- 締結 -->
+  <p style="text-align:center;margin:24px 0;font-size:13px;">本契約の締結を証するため、本書2通を作成し、甲乙各1通を保有する。</p>
+  <p style="text-align:right;font-size:13px;margin-bottom:20px;">
+    令和　　年　　月　　日
+  </p>
+
+  <div class="signatures">
+    <div class="sig-box">
+      <div class="sig-label">【甲】委託者</div>
+      <div class="sig-field"><div class="label">住所</div><input class="field" type="text" placeholder="〒000-0000 ○○県○○市……"></div>
+      <div class="sig-field"><div class="label">会社名</div><input class="field" type="text" placeholder="株式会社〇〇〇〇"></div>
+      <div class="sig-field"><div class="label">代表者名（自署）</div><input class="field" type="text" placeholder="代表取締役　〇〇 〇〇"></div>
+      <div class="seal-area">
+        <span style="font-size:12px;color:#666;">印</span>
+        <div class="seal">社印</div>
+      </div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">【乙】受託者</div>
+      <div class="sig-field"><div class="label">住所</div><div style="font-size:12px;padding:2px 4px;border-bottom:1px solid #aaa;">佐賀県佐賀市</div></div>
+      <div class="sig-field"><div class="label">屋号</div><div style="font-size:13px;padding:2px 4px;border-bottom:1px solid #aaa;">EMOTO MAP STUDIO</div></div>
+      <div class="sig-field"><div class="label">氏名（自署）</div><div style="font-size:14px;font-weight:700;padding:2px 4px;border-bottom:1px solid #aaa;">江本 剛士</div></div>
+      <div class="seal-area">
+        <span style="font-size:12px;color:#666;">印</span>
+        <div class="seal">印</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;padding:10px;background:#f9fafb;border:1px solid #e5e7eb;font-size:11px;color:#6b7280;text-align:center;">
+    本契約書はEMOTO MAP STUDIOが提供するテンプレートです。法的効力は当事者双方の署名・記名捺印により生じます。<br>
+    重要な取引については弁護士等の専門家にご相談されることをお勧めします。
+  </div>
+
+</div>
+</div>
+</body>
+</html>

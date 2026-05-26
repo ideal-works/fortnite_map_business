@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>営業資料 | EMOTO MAP STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --purple: #7c3aed; --purple-light: #a78bfa; --cyan: #06b6d4; --gold: #f59e0b; --dark: #07071a; --dark2: #0f0f2e; --text: #e2e8f0; --text-muted: #94a3b8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: #1a1a1a; color: var(--text); }
+
+  .screen-nav {
+    background: var(--dark); border-bottom: 1px solid rgba(124,58,237,0.3);
+    padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo-small { font-size: 1rem; font-weight: 900; background: linear-gradient(135deg, var(--purple-light), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .print-btn { background: linear-gradient(135deg, var(--purple), var(--cyan)); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; }
+
+  /* SLIDES */
+  .slides { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  .slide {
+    background: var(--dark2);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .slide-header {
+    background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(6,182,212,0.2));
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(124,58,237,0.3);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .slide-num { width: 32px; height: 32px; background: var(--purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 900; flex-shrink: 0; }
+  .slide-title { font-size: 1.2rem; font-weight: 900; }
+  .slide-body { padding: 2rem; }
+
+  /* COVER */
+  .cover-slide {
+    background: linear-gradient(135deg, var(--dark), rgba(124,58,237,0.2), rgba(6,182,212,0.1));
+    text-align: center; padding: 4rem 2rem; border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 16px; margin-bottom: 2rem;
+  }
+  .cover-slide .badge { display: inline-block; background: rgba(124,58,237,0.3); border: 1px solid var(--purple-light); color: var(--purple-light); padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .cover-slide h1 { font-size: clamp(1.8rem,5vw,3rem); font-weight: 900; margin-bottom: 0.5rem; }
+  .cover-slide h1 span { background: linear-gradient(135deg, var(--purple-light), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cover-slide .subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; }
+  .cover-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--purple), var(--cyan)); margin: 1.5rem auto; }
+  .cover-meta { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* CONTENT STYLES */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  .card { background: rgba(0,0,0,0.3); border: 1px solid rgba(124,58,237,0.2); border-radius: 10px; padding: 1.2rem; }
+  .card h4 { font-weight: 700; margin-bottom: 0.6rem; color: var(--cyan); }
+  .card p, .card ul { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+  .card ul { list-style: none; }
+  .card ul li::before { content: '▸ '; color: var(--purple-light); }
+  .icon-card { text-align: center; padding: 1.5rem 1rem; }
+  .icon-card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .icon-card h4 { margin-bottom: 0.4rem; }
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.1));
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .highlight-box h3 { color: var(--gold); margin-bottom: 0.6rem; }
+  .highlight-box p { color: var(--text-muted); line-height: 1.7; }
+  .stat-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 2.2rem; font-weight: 900; background: linear-gradient(135deg, var(--purple-light), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .price-row:last-child { border-bottom: none; }
+  .price-label { color: var(--text-muted); font-size: 0.9rem; }
+  .price-val { color: var(--gold); font-weight: 700; }
+  table.compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.compare th { background: var(--dark); padding: 0.7rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+  table.compare td { padding: 0.6rem 0.8rem; border: 1px solid rgba(255,255,255,0.08); text-align: center; color: var(--text-muted); }
+  table.compare td:first-child { text-align: left; font-weight: 700; color: var(--text); }
+  .check { color: var(--cyan); }
+  .cross { color: #ef4444; }
+  .flow-steps { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .flow-step { background: rgba(124,58,237,0.2); border: 1px solid var(--purple-light); border-radius: 6px; padding: 0.5rem 0.8rem; font-size: 0.85rem; font-weight: 700; color: var(--purple-light); }
+  .flow-arrow { color: var(--cyan); font-size: 1.2rem; }
+  .cta-final { text-align: center; padding: 2rem; background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.1)); border-radius: 10px; margin-top: 1rem; }
+  .cta-final h3 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .cta-final p { color: var(--text-muted); margin-bottom: 1.5rem; }
+  .btn { display: inline-block; background: linear-gradient(135deg, var(--purple), var(--cyan)); color: white; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 0.4rem; font-size: 0.95rem; }
+  .btn-outline { display: inline-block; border: 2px solid var(--purple-light); color: var(--purple-light); padding: 0.7rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 0.4rem; font-size: 0.95rem; }
+
+  @media print {
+    body { background: white; color: #1a1a2e; }
+    .screen-nav { display: none; }
+    .slide { background: white; border-color: #ddd; color: #1a1a2e; }
+    .slide-header { background: #f3f4f6; }
+    .card { background: #f9fafb; border-color: #ddd; }
+    .card h4 { color: #7c3aed; }
+    .card p, .card ul { color: #374151; }
+    .highlight-box { background: #f3f4f6; border-color: #7c3aed; }
+    .cover-slide { background: #f3f4f6; }
+    .slides { padding: 0; }
+    .slide { margin-bottom: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="screen-nav">
+  <a href="index.html" style="text-decoration:none;"><span class="logo-small">EMOTO MAP STUDIO</span></a>
+  <button class="print-btn" onclick="window.print()">🖨️ PDF出力</button>
+</div>
+
+<div class="slides">
+
+  <!-- COVER -->
+  <div class="cover-slide">
+    <div class="badge">🎮 フォートナイトマップ制作 会社向け提案資料</div>
+    <h1>フォートナイトで<br><span>ブランドを体験させる</span></h1>
+    <div class="subtitle">EMOTO MAP STUDIO ── カスタムマップ制作サービスのご提案</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">江本 剛士 ／ EMOTO MAP STUDIO ／ 2026年</div>
+  </div>
+
+  <!-- SLIDE 1: なぜ今フォートナイトか -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">1</div><div class="slide-title">なぜ今、フォートナイトにマーケティング機会があるのか</div></div>
+    <div class="slide-body">
+      <div class="stat-row">
+        <div class="stat-item"><div class="stat-num">3億人</div><div class="stat-label">登録ユーザー数（全世界）</div></div>
+        <div class="stat-item"><div class="stat-num">18〜34歳</div><div class="stat-label">コアユーザー層</div></div>
+        <div class="stat-item"><div class="stat-num">UEFN</div><div class="stat-label">企業制作を公式サポート</div></div>
+      </div>
+      <div class="two-col" style="margin-top:1.5rem;">
+        <div class="card">
+          <h4>Z世代への直接アプローチ</h4>
+          <p>テレビCMや看板広告を見ない世代も、フォートナイトには数時間滞在します。ゲーム内でブランドを「体験」させることができます。</p>
+        </div>
+        <div class="card">
+          <h4>Epic Games公式のビジネス支援</h4>
+          <p>UEFN（Unreal Editor for Fortnite）により企業が公式にカスタムコンテンツを制作・公開できる仕組みが整備されています。</p>
+        </div>
+        <div class="card">
+          <h4>話題性・拡散力</h4>
+          <p>YouTuber・配信者がプレイすることでオーガニックな拡散が期待できます。「ゲーム内広告」ではなく「遊べるコンテンツ」として受け入れられます。</p>
+        </div>
+        <div class="card">
+          <h4>競合との差別化</h4>
+          <p>国内でフォートナイトマップを活用した企業マーケティングはまだ少数。先行者利益を獲得できるタイミングです。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: 活用事例 -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">2</div><div class="slide-title">活用事例・ユースケース</div></div>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="card icon-card">
+          <div class="icon">🏢</div>
+          <h4>仮想ショールーム</h4>
+          <p>実店舗・商品ラインナップをゲーム内に再現。バーチャル来場体験を提供。</p>
+        </div>
+        <div class="card icon-card">
+          <div class="icon">🎉</div>
+          <h4>イベント・発表会</h4>
+          <p>新商品発表、ライブイベント会場をフォートナイト内に構築。インタラクティブな体験を実現。</p>
+        </div>
+        <div class="card icon-card">
+          <div class="icon">🏆</div>
+          <h4>ゲーム大会</h4>
+          <p>ブランデッドマップで大会を開催。スポンサーロゴ露出と配信映えを両立。</p>
+        </div>
+        <div class="card icon-card">
+          <div class="icon">📚</div>
+          <h4>教育・研修</h4>
+          <p>ゲーミフィケーションによる社内研修・学習コンテンツの制作。</p>
+        </div>
+        <div class="card icon-card">
+          <div class="icon">🎨</div>
+          <h4>エンタメIP展開</h4>
+          <p>アニメ・漫画・映画等のIPをフォートナイト内で展開。ファンエンゲージメント向上。</p>
+        </div>
+        <div class="card icon-card">
+          <div class="icon">📱</div>
+          <h4>SNS連携キャンペーン</h4>
+          <p>「マップのスクショを投稿」などSNSとの連携施策でUGCを促進。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: 他媒体との比較 -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">3</div><div class="slide-title">他のマーケティング媒体との比較</div></div>
+    <div class="slide-body">
+      <table class="compare">
+        <tr>
+          <th style="text-align:left;">比較項目</th>
+          <th>TV-CM</th>
+          <th>SNS広告</th>
+          <th>インフルエンサー</th>
+          <th style="background:rgba(124,58,237,0.2);color:#a78bfa;">FNマップ</th>
+        </tr>
+        <tr><td>ターゲットへのリーチ</td><td>広い（高齢層含む）</td><td>精度高い</td><td>フォロワー依存</td><td class="check" style="background:rgba(124,58,237,0.05)">Z世代に直撃</td></tr>
+        <tr><td>スキップ・回避される</td><td class="cross">されやすい</td><td class="cross">されやすい</td><td>△</td><td class="check" style="background:rgba(124,58,237,0.05)">遊んでもらえる</td></tr>
+        <tr><td>滞在時間</td><td>15〜30秒</td><td>数秒</td><td>数分</td><td class="check" style="background:rgba(124,58,237,0.05)">数十分〜数時間</td></tr>
+        <tr><td>拡散・UGC創出</td><td class="cross">低い</td><td>△</td><td class="check">高い</td><td class="check" style="background:rgba(124,58,237,0.05)">非常に高い</td></tr>
+        <tr><td>制作コスト</td><td>数百万〜数千万</td><td>数万〜</td><td>数十万〜</td><td class="check" style="background:rgba(124,58,237,0.05)">数十万〜</td></tr>
+        <tr><td>反復利用・更新</td><td class="cross">困難</td><td>△</td><td class="cross">困難</td><td class="check" style="background:rgba(124,58,237,0.05)">追加開発で更新可</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: サービス概要 -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">4</div><div class="slide-title">EMOTO MAP STUDIO のサービス概要</div></div>
+    <div class="slide-body">
+      <div class="highlight-box">
+        <h3>私たちにできること</h3>
+        <p>企画ヒアリングから、UEFN（Unreal Editor for Fortnite）を使ったマップ制作・テスト・公開まで、ワンストップで対応します。Verseスクリプトによる高度なゲームロジック実装も可能です。</p>
+      </div>
+      <div class="three-col">
+        <div class="card">
+          <h4>企画・設計</h4>
+          <ul><li>要件ヒアリング</li><li>コンセプト立案</li><li>マップ設計書作成</li><li>スケジュール策定</li></ul>
+        </div>
+        <div class="card">
+          <h4>制作・実装</h4>
+          <ul><li>UEFN制作</li><li>Verseスクリプト開発</li><li>ブランド要素の組み込み</li><li>テスト・品質確認</li></ul>
+        </div>
+        <div class="card">
+          <h4>公開・運用</h4>
+          <ul><li>Island Code発行</li><li>公開設定サポート</li><li>配信者への共有支援</li><li>更新・保守対応</li></ul>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;">制作フロー</div>
+        <div class="flow-steps">
+          <div class="flow-step">①ヒアリング</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">②提案・見積</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">③契約・着手金</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">④制作</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">⑤確認・修正</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">⑥納品</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: 料金 -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">5</div><div class="slide-title">料金プランの概要</div></div>
+    <div class="slide-body">
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem;">すべて消費税なし（免税事業者）。プロジェクト内容により個別見積もりも承ります。</p>
+      <div class="three-col">
+        <div class="card" style="text-align:center;">
+          <h4 style="color:var(--text);">スタンダード</h4>
+          <div style="font-size:1.8rem;font-weight:900;color:var(--gold);margin:0.8rem 0;">¥50,000<small style="font-size:0.7rem;">〜</small></div>
+          <ul style="text-align:left;">
+            <li>個人・中小向け</li>
+            <li>シンプルゲームモード</li>
+            <li>納期約21日</li>
+            <li>修正2回まで無料</li>
+          </ul>
+        </div>
+        <div class="card" style="text-align:center;border-color:var(--purple);">
+          <h4 style="color:var(--purple-light);">プレミアム 🔥</h4>
+          <div style="font-size:1.8rem;font-weight:900;color:var(--gold);margin:0.8rem 0;">¥150,000<small style="font-size:0.7rem;">〜</small></div>
+          <ul style="text-align:left;">
+            <li>企業・中規模向け</li>
+            <li>複雑なメカニクス</li>
+            <li>Verseスクリプト対応</li>
+            <li>1ヶ月サポート</li>
+          </ul>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h4 style="color:var(--text);">エンタープライズ</h4>
+          <div style="font-size:1.8rem;font-weight:900;color:var(--gold);margin:0.8rem 0;">¥500,000<small style="font-size:0.7rem;">〜</small></div>
+          <ul style="text-align:left;">
+            <li>大企業・大規模向け</li>
+            <li>ブランデッドマップ</li>
+            <li>修正回数無制限</li>
+            <li>PR戦略サポート付き</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:1.5rem;">
+        <h3>お支払い</h3>
+        <p>銀行振込対応（ゆうちょ銀行可）。プレミアム以上は着手金50%を前払い、残金50%を納品時。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: 選ばれる理由 -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">6</div><div class="slide-title">EMOTO MAP STUDIOが選ばれる理由</div></div>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="card">
+          <h4>🎮 UEFN実務経験</h4>
+          <p>Unreal Editor for Fortniteの実務経験があり、Verseスクリプトによる高度な実装が可能。単なるマップ作成にとどまらない表現力を持ちます。</p>
+        </div>
+        <div class="card">
+          <h4>🚀 スピード対応</h4>
+          <p>個人スタジオの強みを活かし、意思決定が速く、柔軟に対応できます。大手代理店にありがちな中間コストが発生しません。</p>
+        </div>
+        <div class="card">
+          <h4>💬 密なコミュニケーション</h4>
+          <p>ヒアリングから納品まで、担当者が一貫して対応。進捗を定期共有し、要望に細かく対応します。</p>
+        </div>
+        <div class="card">
+          <h4>🔒 安心の契約体制</h4>
+          <p>業務委託契約書・NDA対応。請求書・見積書の発行も迅速に行います。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="slide">
+    <div class="slide-header"><div class="slide-num">7</div><div class="slide-title">次のステップ</div></div>
+    <div class="slide-body">
+      <div class="flow-steps" style="justify-content:center;margin-bottom:2rem;">
+        <div class="flow-step">お問い合わせ</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">無料ヒアリング（30分）</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">提案・お見積もり</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">ご契約・制作開始</div>
+      </div>
+      <div class="cta-final">
+        <h3>まずは無料ヒアリングからお気軽に</h3>
+        <p>ご予算・目的・スケジュールをお聞きし、最適なプランをご提案します。<br>相談だけでも歓迎です。</p>
+        <a href="mailto:t.sitha@gmail.com" class="btn">メールで相談する</a>
+        <a href="pricing.html" class="btn-outline">料金詳細を見る</a>
+      </div>
+      <div style="text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;background:linear-gradient(135deg,var(--purple-light),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">EMOTO MAP STUDIO</div>
+        <div style="color:var(--text-muted);font-size:0.85rem;">江本 剛士 ／ 佐賀県佐賀市 ／ t.sitha@gmail.com</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
